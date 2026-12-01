@@ -89,14 +89,14 @@ ul{margin:0;padding:0;list-style:none}
 .slide.is-on .copy>:nth-child(2){transition-delay:.08s}.slide.is-on .copy>:nth-child(3){transition-delay:.16s}.slide.is-on .copy>:nth-child(4){transition-delay:.24s}
 
 /* glass nav */
-.nav{position:absolute;z-index:5;top:24px;left:24px;right:24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav{position:absolute;z-index:5;top:24px;left:24px;right:24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;border-radius:20px;background:rgba(10,13,20,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;flex:none}
-.mark{width:40px;height:40px;padding:3px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
+.mark{width:40px;height:40px;padding:4px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
 .word{display:grid;letter-spacing:.12em}
 .word b{font:800 17px/1.05 var(--f-d);letter-spacing:.12em}
-.word small{font:500 8px/1.2 var(--f-m);letter-spacing:.25em;color:rgba(255,255,255,.65)}
-.links{display:flex;align-items:center;gap:4px}
-.links>a,.dd>button{padding:8px 10px;border-radius:999px;font:500 13px/1 var(--f-d);color:rgba(255,255,255,.8);white-space:nowrap;transition:background .25s,color .25s}
+.word small{font:500 9px/1.2 var(--f-m);letter-spacing:.22em;color:rgba(255,255,255,.82)}
+.links{display:flex;align-items:center;gap:2px}
+.links>a,.dd>button{padding:8px 8px;border-radius:999px;font:500 13px/1 var(--f-d);color:rgba(255,255,255,.92);-webkit-font-smoothing:antialiased;white-space:nowrap;transition:background .25s,color .25s}
 .links>a:hover,.dd>button:hover,.dd>button[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.08)}
 .links>a[aria-current]{color:#fff;background:rgba(255,255,255,.14)}
 .dd{position:relative}
@@ -296,7 +296,7 @@ body.menu-open{overflow:hidden}
   .cat-t{max-width:none}
   .cat img{max-height:50%}
 }
-@media (max-width:1240px){
+@media (max-width:1360px){
   .links{display:none}
   .burger{display:grid}
   .nav-cta{margin-left:auto}

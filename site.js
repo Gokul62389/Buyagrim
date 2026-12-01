@@ -45,7 +45,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
   drawer.addEventListener('click', e => { if (e.target.closest('a, .dr-close')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { set(false); burger.focus(); } });
-  matchMedia('(min-width:1241px)').addEventListener('change', e => e.matches && set(false));
+  matchMedia('(min-width:1361px)').addEventListener('change', e => e.matches && set(false));
 })();
 
 /* ---- marquee: two copies of the row so the loop is seamless ---- */

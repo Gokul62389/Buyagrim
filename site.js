@@ -26,12 +26,14 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* ---- nav dropdowns (Business, Company) ---- */
-$$('.dd').forEach(dd => {
+const dds = $$('.dd').map(dd => {
   const btn = $('button', dd), menu = $('.dd-menu', dd);
   const set = on => { btn.setAttribute('aria-expanded', on); menu.classList.toggle('open', on); };
-  btn.addEventListener('click', e => { e.stopPropagation(); set(btn.getAttribute('aria-expanded') !== 'true'); });
+  // opening one closes the others (stopPropagation keeps their click-outside check from seeing this click)
+  btn.addEventListener('click', e => { e.stopPropagation(); const on = btn.getAttribute('aria-expanded') !== 'true'; if (on) dds.forEach(d => d !== set && d(false)); set(on); });
   document.addEventListener('click', e => { if (!menu.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+  return set;
 });
 
 /* ---- mobile menu ---- */

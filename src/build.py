@@ -407,9 +407,14 @@ def build_products():
         write(f'products/{p["slug"]}.html', head(R, f'{p["name"]} · Agrim Projects Services', desc or p['name']) + body + footer(R))
 
 
+def brand_logo(name):
+    ext = 'svg' if os.path.exists(f'img/brands/{name}.svg') else 'png'
+    return f'img/brands/{name}.{ext}?v=2'  # bump when logo files are replaced
+
+
 def build_company():
     R = ''
-    cards = ''.join(f'<article class="as-card"><div class="as-logo"><img src="img/brands/{logo}.png" alt="{E(n)} logo" loading="lazy"></div><h2>{E(n)}</h2><p>{E(d)}</p></article>' for n, logo, d in ASSOCIATES)
+    cards = ''.join(f'<article class="as-card"><div class="as-logo"><img src="{brand_logo(logo)}" alt="{E(n)} logo" loading="lazy"></div><h2>{E(n)}</h2><p>{E(d)}</p></article>' for n, logo, d in ASSOCIATES)
     body = f'''{page_hero(R, 'associates.html', 'International Associates', 'We represent some of the world’s foremost manufacturers in Kuwait, as stockist, distributor and service partner.', img='img/banner-1.webp')}
 <section class="sec"><div class="as-grid">{cards}</div></section>
 {cta(R)}

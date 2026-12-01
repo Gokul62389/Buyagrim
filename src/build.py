@@ -69,9 +69,66 @@ GROUP = [
     ('Q8 Chemicals', 'Coating materials, hot and cold rubber linings, and drilling chemicals.'),
     ('Steel United', 'Custom fabrication and machine shop.'),
 ]
-CLIENT_NAMES = {'alghanim': 'Alghanim Industries', 'borets': 'Borets', 'clic': 'CLIC', 'dodsal': 'Dodsal', 'essar': 'Essar',
-                'g4s-2': 'G4S', 'kmc': 'KMC', 'knpc': 'KNPC', 'koc': 'Kuwait Oil Company', 'kuwait-cement': 'Kuwait Cement Company',
-                'mark': 'Mark', 'novomet': 'Novomet', 'rizzani': 'Rizzani de Eccher', 'touristic-enterprise': 'Touristic Enterprises Company', 'xcite': 'Xcite'}
+CLIENTS = [  # (file in img/clients/, name, width, height): the client-supplied logo set plus the live site's extras
+    ('koc', 'Kuwait Oil Company', 160, 154),
+    ('knpc', 'KNPC', 181, 177),
+    ('abj', 'ABJ Engineering & Contracting', 236, 70),
+    ('acme', 'ACME', 248, 220),
+    ('afcons', 'Afcons', 161, 50),
+    ('al-dhow', 'Al Dhow', 200, 137),
+    ('al-magwa', 'Al Magwa Engineering & Contracting', 228, 88),
+    ('al-mulla', 'Al Mulla Group', 129, 123),
+    ('al-muntasser', 'Al Muntasser Contracting & Trading', 200, 70),
+    ('al-khaddah', 'Al-Khaddah', 182, 80),
+    ('al-yousifi', 'Al-Yousifi Engineering & Construction', 140, 90),
+    ('alghanim', 'Alghanim Industries', 221, 59),
+    ('almeer', 'Almeer', 209, 154),
+    ('almen', 'Almen', 187, 188),
+    ('apex-energy', 'Apex Energy', 316, 67),
+    ('arabi-enertech', 'Arabi Enertech', 312, 75),
+    ('borets', 'Borets', 259, 195),
+    ('burgan-drilling', 'Burgan Drilling', 246, 159),
+    ('canar', 'Canar', 145, 76),
+    ('cggc', 'China Gezhouba Group (CGGC)', 223, 169),
+    ('clic', 'CLIC', 100, 91),
+    ('combined-group', 'Combined Group Contracting', 136, 90),
+    ('darren-united', 'Darren United', 440, 111),
+    ('dodsal', 'Dodsal', 300, 99),
+    ('essar', 'Essar', 301, 101),
+    ('g4s', 'G4S', 82, 48),
+    ('gulf-cable', 'Gulf Cables & Electrical Industries', 221, 78),
+    ('gulf-spic', 'Gulf Spic General Trading & Contracting', 406, 120),
+    ('heisco', 'HEISCO', 96, 62),
+    ('hot', 'HOT Engineering & Construction', 315, 160),
+    ('house-of-development', 'House of Development', 233, 98),
+    ('hss', 'HSS', 105, 86),
+    ('hyundai', 'Hyundai Engineering & Construction', 121, 28),
+    ('isco', 'ISCO', 171, 86),
+    ('kharafi', 'Khalid Ali Al Kharafi', 128, 180),
+    ('khalil-bahman', 'Khalil Bahman', 180, 201),
+    ('kirby', 'Kirby Building Systems', 189, 60),
+    ('kmc', 'KMC', 100, 97),
+    ('kuwait-cement', 'Kuwait Cement Company', 150, 49),
+    ('krh', 'Kuwait Resources House', 304, 162),
+    ('mark', 'Mark Technologies', 200, 112),
+    ('mecc', 'Mechanical Engineering & Contracting (MECC)', 283, 71),
+    ('nbtc', 'NBTC', 223, 79),
+    ('nesr', 'NESR', 254, 199),
+    ('novomet', 'Novomet', 292, 132),
+    ('recafco', 'RECAFCO', 193, 113),
+    ('rizzani', 'Rizzani de Eccher', 150, 44),
+    ('robt', 'Rizzani de Eccher, OHL, BC and Trevi', 198, 79),
+    ('sbc', 'SBC', 135, 132),
+    ('sepcoiii', 'SEPCOIII', 190, 51),
+    ('shaastec', 'Shaastec International', 392, 116),
+    ('shbc', 'SHBC', 144, 144),
+    ('sigs', 'Smith International Gulf Services', 430, 84),
+    ('spetco', 'SPETCO', 270, 187),
+    ('sweety-national', 'Sweety National', 440, 93),
+    ('touristic-enterprise', 'Touristic Enterprises Company', 150, 30),
+    ('xcite', 'Xcite', 150, 48),
+    ('xpo', 'XPO', 107, 91),
+]
 TESTIMONIALS = [
     ('Mr. Khaled Al-Mansoori', 'Senior Operations Manager', 'Working with Agrim Projects Services has been a game-changer for our operations. Their expertise in fabrication, equipment rentals, and facility management is unmatched, and their team consistently delivers reliable and efficient solutions.'),
     ('Juby', 'Sales Engineer, Diplomacy GTC Co', 'AGRIM provides better service and business excellence.'),
@@ -441,8 +498,9 @@ def build_company():
 '''
     write('group-companies.html', head(R, 'Group Companies · Agrim Projects Services', 'Companies in the Agrim group in Kuwait.') + body + footer(R))
 
-    tiles = ''.join(f'<li><img src="{c["img"]}" alt="{E(CLIENT_NAMES.get(c["name"], c["name"].title()))}" loading="lazy"></li>' for c in DATA['clients'])
-    body = f'''{page_hero(R, 'clients.html', 'Our Clients', 'More than 100 clients across oil &amp; gas, construction, cement, retail and security trust Agrim with their projects.', img='img/site-aerial.webp')}
+    # equal visual weight: wide logos get less height, square ones more (same rule as the brand strip)
+    tiles = ''.join(f'<li><img src="img/clients/{f}.webp" alt="{E(n)}" width="{w}" height="{h}" style="height:{round(min(76, (5600 * h / w) ** .5))}px" loading="lazy"></li>' for f, n, w, h in CLIENTS)
+    body = f'''{page_hero(R, 'clients.html', 'Our Clients', 'More than 100 clients across oil &amp; gas, construction, cement, retail and security trust Agrim with their projects. Here are some of them.', img='img/site-aerial.webp')}
 <section class="sec"><ul class="cl-grid">{tiles}</ul></section>
 <section class="sec quote">{quote_card()}</section>
 {cta(R, 'Join our client list.')}

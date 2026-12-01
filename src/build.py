@@ -43,6 +43,8 @@ SVC_BODY = {s['key']: s for s in DATA['services']}
 ASSOCIATES = [  # from the live International Associates page
     ('Ador Welding Limited', 'ador', 'Established in 1951, Ador (formerly Advani-Oerlikon) is one of the leading welding companies in India, manufacturing welding equipment, consumables and welding automation solutions, with a Flares & Process Equipment division for more than 30 years.'),
     ('APS Waco', 'aps-waco', 'A subsidiary of Agrim Projects specialising in welding accessories: electrode holders, earth clamps, cable connectors, chipping hammers and gas trolleys, built to exceed industrial standards. Most items are contract-manufactured by Welspring.'),
+    ('Stanvac International', 'stanvac', 'Stanvac International makes welding consumables, stainless steel and nickel-alloy wires, brazing alloys and industrial maintenance solutions for distributors and manufacturers worldwide.'),
+    ('Tri Tool Technologies', 'tritool', 'Tri Tool Technologies (USA) builds portable machine tools for cutting, severing and beveling pipe and tube, to the highest industry standards.'),
     ('E.H. Wachs', 'wachs', 'Part of the ITW group, E.H. Wachs (USA) is one of the world’s best manufacturers in welding and cutting, specialising in pipe cutting and beveling products.'),
     ('French Terrain', 'french-terrain', 'A leading Indian uniform brand making high-quality 100% cotton coveralls and uniforms, including fire-rated coveralls.'),
     ('Mahindra & Mahindra', 'powerol', 'One of India’s largest manufacturing groups, with 100+ companies. Powerol is Mahindra’s generator manufacturing division.'),

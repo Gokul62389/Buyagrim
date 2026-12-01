@@ -95,6 +95,8 @@ NAV = [('index.html', 'Home'), ('about.html', 'About Us'), ('services.html', 'Se
        ('associates.html', 'International Associates'), ('group-companies.html', 'Group Companies'), ('clients.html', 'Our Clients'),
        ('testimonials.html', 'Testimonials'), ('gallery.html', 'Gallery'), ('knowledge.html', 'Knowledge Center')]
 
+COMPANY = ('associates.html', 'group-companies.html', 'clients.html', 'testimonials.html', 'gallery.html')
+
 # ---------------------------------------------------------------- shared pieces
 MARK = '<img class="mark" src="{R}img/logo-mark.png?v=2" alt="" width="174" height="192">'
 BRAND = '<a class="brand" href="{R}index.html" aria-label="Agrim Projects Services, home">' + MARK + '<span class="word"><b>AGRIM</b><small>PROJECTS SERVICES</small></span></a>'
@@ -137,9 +139,16 @@ def head(R, title, desc):
 
 def nav(R, cur):
     biz = ''.join(f'<a href="{R}business/{c[0]}.html">{E(c[1])}</a>' for c in CATS) + f'<a class="dd-all" href="{R}products.html">All products →</a>'
+    # the 5 company pages share one dropdown so the bar fits on 1025px+ laptops; the drawer and footer list them flat
+    group = [(h, l) for h, l in NAV if h in COMPANY]
     out = []
     for href, label in NAV:
-        if href == 'BUSINESS':
+        if href in COMPANY:
+            if href != group[0][0]: continue
+            on = ' aria-current="page"' if cur in COMPANY else ''
+            items = ''.join(f'<a href="{R}{h}"' + (' aria-current="page"' if cur == h else '') + f'>{l}</a>' for h, l in group)
+            out.append(f'<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-co"{on}>Company <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-co">{items}</div></div>')
+        elif href == 'BUSINESS':
             on = ' aria-current="page"' if cur in ('business', 'products') else ''
             out.append(f'<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-biz"{on}>Business <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-biz">{biz}</div></div>')
         else:

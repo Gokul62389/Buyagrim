@@ -25,14 +25,14 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   play();
 })();
 
-/* ---- Business dropdown ---- */
-(() => {
-  const btn = $('.dd > button'), menu = $('#dd-biz');
+/* ---- nav dropdowns (Business, Company) ---- */
+$$('.dd').forEach(dd => {
+  const btn = $('button', dd), menu = $('.dd-menu', dd);
   const set = on => { btn.setAttribute('aria-expanded', on); menu.classList.toggle('open', on); };
   btn.addEventListener('click', e => { e.stopPropagation(); set(btn.getAttribute('aria-expanded') !== 'true'); });
   document.addEventListener('click', e => { if (!menu.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
-})();
+});
 
 /* ---- mobile menu ---- */
 (() => {
@@ -45,7 +45,19 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
   drawer.addEventListener('click', e => { if (e.target.closest('a, .dr-close')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { set(false); burger.focus(); } });
-  matchMedia('(min-width:1361px)').addEventListener('change', e => e.matches && set(false));
+  matchMedia('(min-width:1025px)').addEventListener('change', e => e.matches && set(false));
+})();
+
+/* ---- sticky nav: pin to the viewport once its spot in the hero card scrolls out of view ---- */
+(() => {
+  const nav = $('#nav'), card = nav && nav.closest('.hero-card'); if (!card) return;
+  const set = () => {
+    const c = card.getBoundingClientRect(), gap = innerWidth <= 760 ? 12 : 24;
+    nav.classList.toggle('stuck', c.top + gap < 12);
+    nav.style.setProperty('--nl', c.left + gap + 'px');
+    nav.style.setProperty('--nr', document.documentElement.clientWidth - c.right + gap + 'px');
+  };
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
 })();
 
 /* ---- marquee: two copies of the row so the loop is seamless ---- */

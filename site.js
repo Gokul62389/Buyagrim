@@ -51,6 +51,11 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- marquee: two copies of the row so the loop is seamless ---- */
 (() => {
   const row = $('.mq-row'); if (!row) return;
+  // equal visual area: h = sqrt(area / aspect), capped to the tile
+  row.querySelectorAll('img').forEach(img => {
+    const r = img.getAttribute('width') / img.getAttribute('height');
+    img.style.setProperty('--h', Math.round(Math.min(56, 140 / r, Math.sqrt(4200 / r))) + 'px');
+  });
   const track = document.createElement('div'); track.className = 'mq-track';
   row.before(track); const copy = row.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.append(row, copy);
 })();
